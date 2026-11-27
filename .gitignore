@@ -1,0 +1,11 @@
+# Build outputs
+build/
+os-shell
+*.o
+*.d
+*.out
+
+# macOS / Editor artifacts
+.DS_Store
+.vscode/
+.idea/
