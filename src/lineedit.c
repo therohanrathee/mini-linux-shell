@@ -352,10 +352,11 @@ static char **collect_file_matches(const char *prefix, size_t *out_count) {
             continue;
         }
 
-        char full[1024];
-        snprintf(full, sizeof(full), "%s/%s", dir_path, ent->d_name);
+        char full[2048];
+        int n = snprintf(full, sizeof(full), "%s/%s", dir_path, ent->d_name);
         struct stat st;
-        bool is_dir = (stat(full, &st) == 0 && S_ISDIR(st.st_mode));
+        bool is_dir = (n >= 0 && (size_t)n < sizeof(full) &&
+                       stat(full, &st) == 0 && S_ISDIR(st.st_mode));
 
         size_t item_len = strlen(dir_prefix) + strlen(ent->d_name) + (is_dir ? 2 : 1);
         char *item = xmalloc(item_len);
